@@ -88,13 +88,14 @@ def frame(d,s,f,out=(1920,1080)):
     c+=np.array([.20,.46,.62])[None,None]*(r*np.exp(-md*1.45)*gate*C['ray']*.42)[...,None]
     fl=np.zeros_like(c)
     if s==4:
+        c*=.74
         P=np.load(f'{d}/fire4.npy'); g=np.random.default_rng(0); ph=g.normal(size=len(P))*.030; am=.25+1.5*g.random(len(P))**2.2; jt=g.normal(size=(len(P),3))*.03
         P=P+jt*np.sin(T*2+ph[:,None]*200); X,Y,Z=project(P,meta,w,h)
         for i in range(len(P)):
             if Z[i]<.5 or not(0<=X[i]<w and 0<=Y[i]<h): continue
             b=am[i]*(.05+pulse(T+ph[i]))
             if z[int(Y[i]),int(X[i])]<Z[i]-1.1: b*=.25
-            splat(fl,X[i],Y[i],max(.62,10/Z[i])*k*1.05,AMBER*b*2.6)
+            rd=max(.75,13/Z[i])*k*1.1; splat(fl,X[i],Y[i],rd,AMBER*b*4.2); splat(fl,X[i],Y[i],rd*6.5,AMBER*b*.085)
         # pantulan: titik kilau melintang atas riak (hanya pada piksel air, tinggi dunia ~0)
         M=np.array(meta['M']); ff=meta['lens']/36*w; dv=np.stack([(x-w/2)/ff,-(y-h/2)/ff,-np.ones_like(u)],-1)@M[:3,:3].T; hz=M[2,3]+dv[...,2]*z; water=(np.abs(hz)<.12)&(z<60)
         rf=np.zeros_like(c); Q=P*[1,1,-1]; X,Y,Z=project(Q,meta,w,h); gr=np.random.default_rng(7); G=gr.normal(size=(len(P),7,2)); pz_=gr.random((len(P),7))*6.28
@@ -106,7 +107,7 @@ def frame(d,s,f,out=(1920,1080)):
                 if tw<.05: continue
                 xx=X[i]+G[i,q,0]*3.2*k; yy=Y[i]+G[i,q,1]*17*k
                 if not(2<=xx<w-2 and 2<=yy<h-2) or not water[int(yy),int(xx)]: continue
-                xi,yi=int(xx),int(yy); wd=max(1,int(round(2.2*k))); rf[yi,xi-wd:xi+wd+1]+=AMBER*b*tw*.50*min(1.,13/Z[i])**2
+                xi,yi=int(xx),int(yy); wd=max(1,int(round(2.2*k))); rf[yi,xi-wd:xi+wd+1]+=AMBER*b*tw*1.0*min(1.,13/Z[i])**2
         c+=gaussian_filter(rf,(.7*k,1.9*k,0))*1.5
     if C['fire']:
         P,b=swarm(C['fire'],T+(50 if s==6 else 0),s); X,Y,Z=project(P,meta,w,h); foc={1:4.2,6:3.6,2:10.2}[s]; ap={1:.011*k*1280/36*.9,6:.35*k,2:10.*k}[s]
