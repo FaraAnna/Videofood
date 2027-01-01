@@ -95,7 +95,7 @@ def frame(d,s,f,out=(1920,1080)):
             if Z[i]<.5 or not(0<=X[i]<w and 0<=Y[i]<h): continue
             b=am[i]*(.05+pulse(T+ph[i]))
             if z[int(Y[i]),int(X[i])]<Z[i]-1.1: b*=.25
-            rd=max(.75,13/Z[i])*k*1.1; splat(fl,X[i],Y[i],rd,AMBER*b*4.2); splat(fl,X[i],Y[i],rd*6.5,AMBER*b*.085)
+            rd=max(.75,13/Z[i])*k*1.1; splat(fl,X[i],Y[i],rd,AMBER*b*3.0); splat(fl,X[i],Y[i],rd*5.5,AMBER*b*.030)
         # pantulan: titik kilau melintang atas riak (hanya pada piksel air, tinggi dunia ~0)
         M=np.array(meta['M']); ff=meta['lens']/36*w; dv=np.stack([(x-w/2)/ff,-(y-h/2)/ff,-np.ones_like(u)],-1)@M[:3,:3].T; hz=M[2,3]+dv[...,2]*z; water=(np.abs(hz)<.12)&(z<60)
         rf=np.zeros_like(c); Q=P*[1,1,-1]; X,Y,Z=project(Q,meta,w,h); gr=np.random.default_rng(7); G=gr.normal(size=(len(P),7,2)); pz_=gr.random((len(P),7))*6.28
