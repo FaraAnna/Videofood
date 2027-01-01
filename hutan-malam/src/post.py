@@ -118,7 +118,7 @@ def frame(d,s,f,out=(1920,1080)):
             coc=(26. if s!=2 else 70.)*k*abs(1/Z[i]-1/foc)*(1 if s!=2 else 2.2); core=max(.9*k,7*k/Z[i]*(1 if s!=2 else 1.3))
             if coc>2.2*k: disc(fl,X[i],Y[i],coc+core,AMBER*b[i]*min(1.6,26*k*k*3/(coc+core)**2+.10)); 
             else: splat(fl,X[i],Y[i],core,AMBER*b[i]*3.2)
-            splat(fl,X[i],Y[i],core*9+coc,AMBER*b[i]*.035)
+            splat(fl,X[i],Y[i],min(core*9+coc,46*k),AMBER*b[i]*.030)
     c=c+fl
     # bloom
     br=np.maximum(c-.35,0); sm=br[::2,::2] if h>400 else br
